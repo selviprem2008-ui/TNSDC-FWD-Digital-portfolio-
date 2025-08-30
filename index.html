@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harini B Portfolio</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+  body { background:#000; color:#fff; overflow-x:hidden; }
+
+  /* Navigation */
+  nav { position:fixed; top:0; width:100%; background:rgba(0,0,0,0.8); padding:10px 0; z-index:100; }
+  nav ul { list-style:none; display:flex; justify-content:center; gap:30px; }
+  nav ul li a { color:#fff; text-decoration:none; font-weight:bold; }
+  nav ul li a:hover { color:orange; }
+
+  section { min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:0 20px; }
+
+  /* Home */
+  #home h1 { font-size:2.5em; color:orange; }
+  #home p { font-size:1.2em; margin-top:10px; }
+
+  /* Headings */
+  #about h2, #skills h2, #projects h2, #contact h2 { font-size:2em; margin-bottom:20px; }
+
+  #about p { max-width:600px; line-height:1.6; font-size:1.1em; }
+
+  /* Skills badges */
+  .skills-container { display:flex; flex-wrap:wrap; justify-content:center; gap:15px; margin-top:20px; }
+  .skill-badge { background:#111; color:orange; padding:10px 15px; border-radius:25px; font-weight:bold; cursor:pointer; transition: transform 0.3s, background 0.3s, color 0.3s; }
+  .skill-badge:hover { transform:scale(1.2); background:orange; color:#000; }
+
+  /* Projects */
+  .projects-container { display:flex; justify-content:center; perspective:1000px; }
+  .project-card { background:#111; padding:20px; border-radius:10px; width:300px; height:200px; box-shadow:0 4px 8px rgba(255,165,0,0.3); transition: transform 0.6s; transform-style: preserve-3d; cursor:pointer; position:relative; }
+  .project-card:hover { transform:rotateY(180deg); }
+  .project-card-front, .project-card-back { position:absolute; width:100%; height:100%; backface-visibility:hidden; border-radius:10px; display:flex; justify-content:center; align-items:center; text-align:center; padding:20px; }
+  .project-card-front { background:#111; color:orange; font-size:1.3em; }
+  .project-card-back { background:#222; color:#fff; transform:rotateY(180deg); font-size:1em; line-height:1.4; }
+
+  /* Contact */
+  #contact form { display:flex; flex-direction:column; gap:15px; width:300px; }
+  #contact input, #contact textarea { padding:10px; border-radius:8px; border:none; font-size:1em; }
+  #contact button { background:orange; color:#000; border:none; padding:12px; font-weight:bold; cursor:pointer; border-radius:8px; }
+  #contact button:hover { background:#ff9900; }
+
+  .socials { margin-top:20px; display:flex; gap:15px; justify-content:center; }
+  .socials a { color:#fff; font-size:1.5em; text-decoration:none; }
+  .socials a:hover { color:orange; }
+
+  /* Particle canvas */
+  #bgCanvas { position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1; }
+
+  /* Typing effect */
+  .typing { border-right:2px solid orange; padding-right:5px; white-space:nowrap; overflow:hidden; }
+</style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<!-- Navigation -->
+<nav>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About Me</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Home Section -->
+<section id="home">
+  <h1 class="typing" id="name"></h1>
+  <p>Creative Web Developer | Innovative Portfolio</p>
+</section>
+
+<!-- About Section -->
+<section id="about">
+  <h2>About Me</h2>
+  <p>Hello! I’m Harini, a B.Sc Computer Science student at Tagore College of Arts and Science. I love creating interactive and innovative web projects with HTML, CSS, and JavaScript.</p>
+</section>
+
+<!-- Skills Section -->
+<section id="skills">
+  <h2>My Skills</h2>
+  <div class="skills-container">
+    <span class="skill-badge">HTML</span>
+    <span class="skill-badge">CSS</span>
+    <span class="skill-badge">JavaScript</span>
+    <span class="skill-badge">React</span>
+    <span class="skill-badge">Node.js</span>
+    <span class="skill-badge">Git</span>
+  </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects-container">
+    <div class="project-card">
+      <div class="project-card-front">Digital Portfolio</div>
+      <div class="project-card-back">
+        <p>This is my personal Digital Portfolio project.</p>
+        <p>It showcases my HTML, CSS, and JavaScript skills in a clean and interactive way.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+  <h2>Contact Me</h2>
+  <form>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea rows="4" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+  <div class="socials">
+    <a href="#" target="_blank">🐱</a>
+    <a href="#" target="_blank">in</a>
+    <a href="#" target="_blank">📸</a>
+  </div>
+</section>
+
+<script>
+  // Smooth scroll
+  document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(link.getAttribute('href')).scrollIntoView({ behavior:'smooth' });
+    });
+  });
+
+  // Particle background
+  const canvas = document.getElementById('bgCanvas');
+  const ctx = canvas.getContext('2d');
+  let particlesArray;
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    initParticles();
+  });
+
+  class Particle {
+    constructor(){
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height;
+      this.size = Math.random()*4+1;
+      this.speedX = Math.random()*1-0.5;
+      this.speedY = Math.random()*1-0.5;
+    }
+    update(){
+      this.x += this.speedX;
+      this.y += this.speedY;
+      if(this.x<0 || this.x>canvas.width) this.speedX=-this.speedX;
+      if(this.y<0 || this.y>canvas.height) this.speedY=-this.speedY;
+    }
+    draw(){
+      ctx.fillStyle='orange';
+      ctx.beginPath();
+      ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+      ctx.fill();
+    }
+  }
+
+  function initParticles(){
+    particlesArray=[];
+    for(let i=0;i<100;i++){ particlesArray.push(new Particle()); }
+  }
+  function animateParticles(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particlesArray.forEach(p=>{ p.update(); p.draw(); });
+    requestAnimationFrame(animateParticles);
+  }
+  initParticles();
+  animateParticles();
+
+  // Name typing effect
+  const nameEl = document.getElementById('name');
+  const nameText = "I'm Harini.B";
+  let index=0;
+  function typeName(){
+    if(index<nameText.length){
+      nameEl.textContent += nameText.charAt(index);
+      index++;
+      setTimeout(typeName,150);
+    }
+  }
+  typeName();
+</script>
+</body>
+</html>
